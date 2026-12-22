@@ -1,0 +1,61 @@
+name: Weekly Source Diff Check
+
+on:
+  schedule:
+    # Every Monday at 03:00 JST (Sunday 18:00 UTC)
+    - cron: "0 18 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dam-ai-pipeline
+  cancel-in-progress: false
+
+jobs:
+  check_updates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install lightweight dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check official MLIT sources for new/updated PDFs
+        id: check
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m dam_ai.pipeline --mode check > check_result.json
+          cat check_result.json
+          NEW_CNT=$(python -c "import json; d=json.load(open('check_result.json')); print(len(d.get('collect',{}).get('new_or_updated',[])))")
+          echo "new_count=$NEW_CNT" >> "$GITHUB_OUTPUT"
+
+      - name: Run full pipeline only if new data detected
+        if: steps.check.outputs.new_count != '0'
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m dam_ai.pipeline --mode full --fetch-weather --weather-max-dams 40
+
+      - name: Commit updated DB, models, reports, and dashboard
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "dam-ai-bot"
+            git config user.email "dam-ai-bot@users.noreply.github.com"
+            git add data/processed docs/dashboard reports models
+            git commit -m "chore(auto): weekly DAM-AI update [skip ci]"
+            git push
+          else
+            echo "No changes to commit."
+          fi

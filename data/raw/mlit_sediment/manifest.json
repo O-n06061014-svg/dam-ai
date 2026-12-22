@@ -1,0 +1,93 @@
+[
+  {
+    "url": "https://www.mlit.go.jp/mizukokudo/river/content/001975020.pdf",
+    "file": "001975020.pdf",
+    "label": "全国のダムの堆砂状況（令和６年度）(PDF形式:928KB)",
+    "size": 792417,
+    "sha256": "5be0c1afa7f041be7ed5b47e9bd15e1de2e7feaee818822f9038a27218e2e2e1"
+  },
+  {
+    "url": "https://www.mlit.go.jp/mizukokudo/river/content/001975019.pdf",
+    "file": "001975019.pdf",
+    "label": "全国のダムの堆砂状況（令和５年度）(PDF形式:383KB)",
+    "size": 391845,
+    "sha256": "7e226da5cfcb5870ac2f61015b179c14c5d02dd631bcf038bd5c235b1ace8f7d"
+  },
+  {
+    "url": "https://www.mlit.go.jp/mizukokudo/river/content/001975017.pdf",
+    "file": "001975017.pdf",
+    "label": "全国のダムの堆砂状況（令和４年度）(PDF形式:571KB)",
+    "size": 584347,
+    "sha256": "be2f4a467a10b86b73182d64367f3a91751fb38e2ae57f2a0b03cf27c9f52b5c"
+  },
+  {
+    "url": "https://www.mlit.go.jp/mizukokudo/river/content/001975016.pdf",
+    "file": "001975016.pdf",
+    "label": "全国のダムの堆砂状況（令和３年度）(PDF形式:324KB)",
+    "size": 331016,
+    "sha256": "9f21835d1ccb2560dada2252f7422bdab7cce58540e6baff913da92a31c6f389"
+  },
+  {
+    "url": "https://www.mlit.go.jp/mizukokudo/river/content/001975015.pdf",
+    "file": "001975015.pdf",
+    "label": "全国のダムの堆砂状況（令和２年度）(PDF形式:314KB)",
+    "size": 320636,
+    "sha256": "301112d66ba2a9f49277c30d621ea1736e778cc852deffc96f00c7af5b51029d"
+  },
+  {
+    "url": "https://www.mlit.go.jp/mizukokudo/river/content/001975014.pdf",
+    "file": "001975014.pdf",
+    "label": "全国のダムの堆砂状況（令和元年度）(PDF形式:312KB)",
+    "size": 319080,
+    "sha256": "433d372d10bf200c7c1d396f2cd18df29e3211280e0ce35011b10b3e469b634c"
+  },
+  {
+    "url": "https://www.mlit.go.jp/mizukokudo/river/content/001975013.pdf",
+    "file": "001975013.pdf",
+    "label": "全国のダムの堆砂状況（平成３０年度）(PDF形式:279KB)",
+    "size": 284761,
+    "sha256": "0c4f97151fca02115b25a5ccca0060907ee9194b26e4dc2fb4ec6f86aafcafba"
+  },
+  {
+    "url": "https://www.mlit.go.jp/mizukokudo/river/content/001975012.pdf",
+    "file": "001975012.pdf",
+    "label": "全国のダムの堆砂状況（平成２９年度）(PDF形式:285KB)",
+    "size": 291713,
+    "sha256": "2c1e60994407e3d827bc7276b43d08a2128357f814e35fb651656a9b67d40dba"
+  },
+  {
+    "url": "https://www.mlit.go.jp/mizukokudo/river/content/001975011.pdf",
+    "file": "001975011.pdf",
+    "label": "全国のダムの堆砂状況（平成２８年度）(PDF形式:278KB)",
+    "size": 285272,
+    "sha256": "3ab9aed3ae9aea77e1a06f47bd63f3368f0ae5174414f9bc8f93afe0fc353f89"
+  },
+  {
+    "url": "https://www.mlit.go.jp/mizukokudo/river/content/001975010.pdf",
+    "file": "001975010.pdf",
+    "label": "全国のダムの堆砂状況（平成２７年度）(PDF形式:283KB)",
+    "size": 289096,
+    "sha256": "0600b02c4e3ffd3449ec9c4e680036a85d423116b1bdb5a53a795122cbf968de"
+  },
+  {
+    "url": "https://www.mlit.go.jp/mizukokudo/river/content/001975009.pdf",
+    "file": "001975009.pdf",
+    "label": "全国のダムの堆砂状況（平成２６年度）(PDF形式:279KB)",
+    "size": 285654,
+    "sha256": "4c7997c6faf75bd590ce751df71c249d79cbdabd457bede6651714c34cbd97b7"
+  },
+  {
+    "url": "https://www.mlit.go.jp/mizukokudo/river/content/001975008.pdf",
+    "file": "001975008.pdf",
+    "label": "全国のダムの堆砂状況（平成２５年度）(PDF形式:274KB)",
+    "size": 280000,
+    "sha256": "b04240c134b8429294588e178493f589368f704801c482df77ccbb4c4d137eb7"
+  },
+  {
+    "url": "https://www.mlit.go.jp/mizukokudo/river/content/001975007.pdf",
+    "file": "001975007.pdf",
+    "label": "全国のダムの堆砂状況（平成２４年度）(PDF形式:286KB)",
+    "size": 292231,
+    "sha256": "a9e14431569bb53afd2850c14a2057f156f798c1cdaf520a79be0ae15f83cbf3"
+  }
+]

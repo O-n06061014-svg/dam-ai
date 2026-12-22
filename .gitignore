@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.tmp
+.DS_Store
+# Keep raw PDFs lightweight; Git history versions dam_ai.db so ignore local backup copies
+data/raw/cache/
+data/backups/*.db
+data/backups/*.db.tmp
+models/candidate_*
+catboost_info/

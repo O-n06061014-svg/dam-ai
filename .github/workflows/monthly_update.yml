@@ -1,0 +1,72 @@
+name: Monthly Full Retrain & Forecast Update
+
+on:
+  schedule:
+    # 1st day of every month at 04:00 JST (last day/1st 19:00 UTC)
+    - cron: "0 19 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: dam-ai-pipeline
+  cancel-in-progress: false
+
+jobs:
+  update_and_train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run DAM-AI full autonomous pipeline
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m dam_ai.pipeline --mode full --fetch-weather --weather-max-dams 60
+
+      - name: Run automated tests
+        env:
+          PYTHONPATH: src
+        run: |
+          pytest -q
+
+      - name: Commit updated database, models, reports, and dashboard
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "dam-ai-bot"
+            git config user.email "dam-ai-bot@users.noreply.github.com"
+            git add data/processed docs/dashboard reports models
+            git commit -m "chore(auto): monthly DAM-AI retrain & forecast refresh [skip ci]"
+            git push
+          fi
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/dashboard
+
+  deploy_pages:
+    needs: update_and_train
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy dashboard to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
